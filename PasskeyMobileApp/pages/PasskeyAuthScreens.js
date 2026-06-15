@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import styles from '../styles/PassKeyAuthScreensStyles';
+import {loginWithPasskey, registerDevicePasskey} from '../helpers/passkeyAuthHelpers';
 
 export default function PasskeyAuthScreens() {
   const [isSignUp, setIsSignUp] = useState(false); // Toggle between Sign In and Sign Up views

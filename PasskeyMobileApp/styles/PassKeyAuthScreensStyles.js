@@ -1,4 +1,7 @@
-export default styles = StyleSheet.create({
+import {StyleSheet} from 'react-native';
+
+
+const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9FAFB', // Soft off-white background
@@ -109,3 +112,5 @@ export default styles = StyleSheet.create({
     color: '#2563EB',
   },
 });
+
+export default styles;

@@ -1,6 +1,6 @@
 import { Passkey } from 'react-native-passkey';
 
-async function loginWithPasskey() {
+export async function loginWithPasskey() {
   // 1. Ask Laravel for a login assertion challenge (Steps 2-4)
   const response = await fetch('https://your-api.com/api/passkeys/login/options');
   const loginOptions = await response.json();
@@ -25,7 +25,7 @@ async function loginWithPasskey() {
   }
 }
 
-async function registerDevicePasskey() {
+export async function registerDevicePasskey() {
   // 1. Fetch challenge and configuration from Laravel API (Steps 2-3)
   const response = await fetch('https://your-api.com/passkeys/register/options');
   const creationOptions = await response.json();
