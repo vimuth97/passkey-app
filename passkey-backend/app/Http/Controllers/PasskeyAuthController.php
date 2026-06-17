@@ -28,7 +28,8 @@ class PasskeyAuthController extends Controller
             $options = app(GenerateRegistrationOptions::class)($user);
             $json    = WebAuthn::toJson($options);
 
-            session(['passkey_registration_options' => $json]);
+            $user->passkey_registration_options = $json;
+            $user->save();
 
             return response()->json(json_decode($json));
 
@@ -44,7 +45,7 @@ class PasskeyAuthController extends Controller
             $user = $request->user();
 
             $credential = WebAuthn::fromJson(json_encode($request->all()), PublicKeyCredential::class);
-            $options    = WebAuthn::fromJson(session('passkey_registration_options'), PublicKeyCredentialCreationOptions::class);
+            $options    = WebAuthn::fromJson($user->passkey_registration_options, PublicKeyCredentialCreationOptions::class);
 
             $passkey = app(StorePasskey::class)(
                 user: $user,

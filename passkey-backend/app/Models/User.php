@@ -15,5 +15,6 @@ class User extends Authenticatable implements PasskeyUser
         'name',
         'email',
         'password',
+        'passkey_registration_options',
     ];
 }
