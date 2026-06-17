@@ -1,29 +1,31 @@
 import { Passkey } from "react-native-passkey";
+import localStorage from "@react-native-async-storage/async-storage";
 
 export async function loginWithPasskey() {
-  // 1. Ask Laravel for a login assertion challenge (Steps 2-4)
   const response = await fetch(
-    "https://your-api.com/api/passkeys/login/options",
+    `${process.env.EXPO_PUBLIC_API_BASE_URL}/passkeys/login/options`,
   );
+  console.log("Login options response status:", response);
   const loginOptions = await response.json();
 
   try {
-    // 2. Device searches its hardware vault for the private key matching the domain (Steps 5-8)
-    const assertionResult = await Passkey.get(loginOptions);
+    const { _challenge_token, ...passkeyOptions } = loginOptions;
+    const sanitized = JSON.parse(JSON.stringify(passkeyOptions, (_, v) => v ?? undefined));
+    const assertionResult = await Passkey.get(sanitized);
 
-    // 3. Send the Assertion signature back to Laravel to verify mathematically (Steps 9-10)
     const verifyResponse = await fetch(
-      "https://your-api.com/api/passkeys/login",
+      `${process.env.EXPO_PUBLIC_API_BASE_URL}/passkeys/login`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(assertionResult),
+        body: JSON.stringify({ ...assertionResult, _challenge_token }),
       },
     );
 
     const loginResult = await verifyResponse.json();
     if (loginResult.token) {
-      // Save your API Sanctum authorization token and grant dashboard access! (Step 13)
+      localStorage.setItem("userToken", loginResult.token);
+      alert("Signed In Successfully with Passkey!");
     }
   } catch (error) {
     console.error("Authentication failed", error);

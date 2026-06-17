@@ -2,6 +2,22 @@ import {StyleSheet} from 'react-native';
 
 
 const styles = StyleSheet.create({
+  homeText: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#1F2937', // Near black
+    margin: 50,
+  },
+  backButton: {
+    backgroundColor: '#6B7280', // Muted gray
+    borderRadius: 12,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 24,
+    width: "40%",
+    marginLeft: "30%",
+  },
   container: {
     flex: 1,
     backgroundColor: '#F9FAFB', // Soft off-white background

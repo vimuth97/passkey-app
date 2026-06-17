@@ -9,6 +9,9 @@ Route::get('/passkeys/register/options', [PasskeyAuthController::class, 'getRegi
 Route::post('/passkeys/register', [PasskeyAuthController::class, 'registerPasskey'])
      ->middleware('auth:sanctum');
 
+Route::get('/passkeys/login/options', [PasskeyAuthController::class, 'getLoginOptions']);
+Route::post('/passkeys/login', [PasskeyAuthController::class, 'verifyLogin']);
+
 Route::get('/dev/bypass-token', function () {
     $user = User::firstOrCreate(
         ['email' => 'vimuthrulz97@gmail.com'],
