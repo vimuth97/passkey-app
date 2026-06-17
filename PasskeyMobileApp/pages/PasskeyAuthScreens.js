@@ -14,6 +14,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import styles from '../styles/PassKeyAuthScreensStyles';
 import {loginWithPasskey, registerDevicePasskey} from '../helpers/passkeyAuthHelpers';
 
+
 export default function PasskeyAuthScreens() {
   const [isSignUp, setIsSignUp] = useState(false); // Toggle between Sign In and Sign Up views
   const [email, setEmail] = useState('');
@@ -27,10 +28,11 @@ export default function PasskeyAuthScreens() {
       // 1. Fetch challenge parameters from Laravel API (Step 2 & 3 from document)
       // 2. Pass options to native OS Authenticator (Step 4 & 5)
       // 3. Send Attestation Object back to backend (Step 9 & 10)
-      console.log('Initiating Passkey Enrollment for:', email);
+
+          const jwtResponse = await fetch(`${process.env.EXPO_PUBLIC_API_BASE_URL}/dev/bypass-token`);
+    const jwtData = await jwtResponse.json();
+      await registerDevicePasskey(jwtData.token);
       
-      // Simulating network delay for backend exchange
-      setTimeout(() => { setIsLoading(false); alert('Passkey Created Successfully!'); }, 1500);
     } catch (error) {
       setIsLoading(false);
       console.error(error);

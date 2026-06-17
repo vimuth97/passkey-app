@@ -3,12 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use Laravel\Passkeys\Contracts\PasskeyUser;
 use Laravel\Passkeys\PasskeyAuthenticatable;
 
 class User extends Authenticatable implements PasskeyUser
 {
-    use PasskeyAuthenticatable;
+    use HasApiTokens, PasskeyAuthenticatable;
 
-    // Ensure your fillable properties or relationships are here
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
 }
