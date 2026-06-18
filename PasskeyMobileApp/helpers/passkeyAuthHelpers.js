@@ -5,7 +5,7 @@ export async function loginWithPasskey() {
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_BASE_URL}/passkeys/login/options`,
   );
-  console.log("Login options response status:", response);
+  console.log("Login options response status:", response.status);
   const loginOptions = await response.json();
 
   try {
@@ -55,7 +55,6 @@ export async function registerDevicePasskey(userToken) {
 
     // This JSON contains the random challenge, Relying Party info, and user metadata
     const creationOptions = await optionsResponse.json();
-    console.log("Registration options response status:", creationOptions);
     console.log("Options received from Laravel successfully.");
 
     // -------------------------------------------------------------------------
@@ -70,10 +69,6 @@ export async function registerDevicePasskey(userToken) {
     // -------------------------------------------------------------------------
     // STEP 3: Send the Attestation Payload Back to Laravel
     // -------------------------------------------------------------------------
-    console.log(
-      "Sending attestation object to backend for verification...",
-      attestationObject,
-    );
     const verificationResponse = await fetch(
       `${process.env.EXPO_PUBLIC_API_BASE_URL}/passkeys/register`,
       {
@@ -90,7 +85,6 @@ export async function registerDevicePasskey(userToken) {
     const verificationResult = await verificationResponse.json();
 
     if (verificationResponse.ok) {
-      console.log("Registration successful!", verificationResult);
       alert("Success! Your passkey is now linked to your account.");
     } else {
       console.error("Backend validation failed:", verificationResult);

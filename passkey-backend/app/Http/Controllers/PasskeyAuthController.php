@@ -35,7 +35,6 @@ class PasskeyAuthController extends Controller
             $user->save();
 
             return response()->json(json_decode($json));
-
         } catch (\Exception $e) {
             Log::error('Passkey registration options failed: ' . $e->getMessage());
             return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
@@ -44,7 +43,7 @@ class PasskeyAuthController extends Controller
 
     public function registerPasskey(Request $request): JsonResponse
     {
-        // Point 6: strict backend validation — never trust frontend structure
+        // strict backend validation — never trust frontend structure
         $request->validate([
             'id'       => 'required|string',
             'rawId'    => 'required|string',
@@ -63,7 +62,7 @@ class PasskeyAuthController extends Controller
                 return response()->json(['success' => false, 'message' => 'No registration options found. Request new options.'], 422);
             }
 
-            // Point 3: verify clientDataJSON.challenge matches stored challenge
+            // verify clientDataJSON.challenge matches stored challenge
             $clientData = json_decode(base64_decode(strtr($request->input('response.clientDataJSON'), '-_', '+/')), true);
             $storedChallenge = json_decode($storedOptions, true)['challenge'] ?? null;
             if (!$clientData || ($clientData['challenge'] ?? null) !== $storedChallenge) {
@@ -85,7 +84,6 @@ class PasskeyAuthController extends Controller
             );
 
             return response()->json(['success' => true, 'passkey_id' => $passkey->id]);
-
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()], 422);
         }
@@ -108,7 +106,6 @@ class PasskeyAuthController extends Controller
                 ...json_decode($json, true),
                 '_challenge_token' => $challengeToken,
             ]);
-
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
         }
@@ -162,7 +159,6 @@ class PasskeyAuthController extends Controller
                 'token'   => $token,
                 'user'    => ['id' => $user->id, 'email' => $user->email],
             ]);
-
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()], 401);
         }

@@ -26,10 +26,11 @@ return [
     |
     */
 
-    'allowed_origins' => array_filter([
-        config('app.url'),
-        env('PASSKEYS_ANDROID_ORIGIN'),
-    ]),
+    'allowed_origins' => array_values(array_filter(array_merge(
+        [config('app.url')],
+        env('PASSKEYS_ANDROID_ORIGIN') ? [env('PASSKEYS_ANDROID_ORIGIN')] : [],
+        env('PASSKEYS_ALLOWED_ORIGINS') ? explode(',', env('PASSKEYS_ALLOWED_ORIGINS')) : [],
+    ))),
 
     /*
     |--------------------------------------------------------------------------

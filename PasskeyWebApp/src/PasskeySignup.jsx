@@ -11,9 +11,7 @@ export default function PasskeyAuth() {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
 
-  // -------------------------------------------------------------------------
-  // END-TO-END PASSKEY SIGN UP / REGISTRATION
-  // -------------------------------------------------------------------------
+
   const handleSignUp = async (e) => {
     e.preventDefault();
     if (!email) return showMsg("error", "Please enter your email address");
@@ -149,7 +147,6 @@ export default function PasskeyAuth() {
   );
 }
 
-// Minimalist, Clean CSS-in-JS layout
 const styles = {
   card: {
     backgroundColor: "#fff",

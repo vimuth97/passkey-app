@@ -23,7 +23,6 @@ export default function PasskeyAuthScreens() {
   const [isLoading, setIsLoading] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  // Phase 4 - Step 1: Triggers Passkey Enrollment
   const handleSignUp = async () => {
     if (!email) return alert("Please enter your email");
     setIsLoading(true);
